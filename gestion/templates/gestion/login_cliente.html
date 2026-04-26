@@ -1,0 +1,74 @@
+{% extends 'gestion/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="retro-container" style="max-width: 450px; width: 100%;">
+        
+        <div class="text-center mb-4">
+            <h1 class="text-neon-pink" style="font-family: 'Press Start 2P', cursive; font-size: 1.5rem;">
+                PLAYER 1
+            </h1>
+            <p class="text-cyan small">INGRESE SUS CREDENCIALES</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-danger bg-black text-danger border-danger small mb-3" style="border-style: double;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="{% url 'gestion:login_cliente' %}">
+            {% csrf_token %}
+            
+            <div class="mb-4">
+                <label for="{{ form.username.id_for_label }}" class="text-neon-green d-block mb-2">USUARIO:</label>
+                <input type="text" name="username" id="id_username" 
+                       class="form-control bg-black text-white border-info" 
+                       style="border-width: 2px; box-shadow: inset 0 0 5px var(--neon-cyan);"
+                       placeholder="Nombre de usuario" required>
+            </div>
+
+            <div class="mb-4">
+                <label for="{{ form.password.id_for_label }}" class="text-neon-green d-block mb-2">PASSWORD:</label>
+                <input type="password" name="password" id="id_password" 
+                       class="form-control bg-black text-white border-info" 
+                       style="border-width: 2px; box-shadow: inset 0 0 5px var(--neon-cyan);"
+                       placeholder="********" required>
+            </div>
+
+            <div class="text-center mt-5">
+                <button type="submit" class="btn-retro w-100 mb-3" style="font-size: 1.2rem;">
+                    START GAME
+                </button>
+                
+                <a href="{% url 'gestion:inicio' %}" class="text-info small text-decoration-none">
+                    <i class="bi bi-arrow-left"></i> VOLVER AL MENÚ
+                </a>
+            </div>
+        </form>
+
+        <div class="mt-4 pt-3 border-top border-secondary text-center">
+            <p class="text-muted" style="font-size: 0.7rem;">© 198X RETRO NOSTALGIA SYSTEMS</p>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    /* Estilos específicos para que los inputs no rompan la estética */
+    input.form-control:focus {
+        background-color: #111 !important;
+        color: var(--neon-cyan) !important;
+        border-color: var(--neon-pink) !important;
+        box-shadow: 0 0 10px var(--neon-pink) !important;
+        outline: none;
+    }
+
+    .text-neon-pink { color: #ff00ff; text-shadow: 0 0 10px #ff00ff; }
+    .text-neon-green { color: #39ff14; text-shadow: 0 0 5px #39ff14; }
+    .text-cyan { color: #00ffff; }
+</style>
+{% endblock %}

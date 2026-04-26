@@ -1,0 +1,45 @@
+:root {
+    --neon-green: #39ff14; --neon-pink: #ff00ff; --neon-cyan: #00ffff;
+    --bg-dark: #0a0a0a;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: white;
+    font-family: 'Courier New', monospace;
+    background-image: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.05));
+    background-size: 100% 3px, 3px 100%; 
+}
+
+.retro-container {
+    border: 3px double var(--neon-cyan);
+    padding: 20px;
+    box-shadow: 0 0 15px var(--neon-cyan);
+    background: rgba(0,0,0,0.8);
+}
+
+.semaforo-verde { border-left: 10px solid var(--neon-green); }
+.semaforo-amarillo { border-left: 10px solid #ffff00; }
+.semaforo-rojo { border-left: 10px solid #ff0000; }
+
+.btn-retro {
+    background: transparent;
+    border: 2px solid var(--neon-pink);
+    color: var(--neon-pink);
+    text-transform: uppercase;
+    padding: 10px;
+    cursor: pointer;
+}
+.btn-retro:hover { background: var(--neon-pink); color: black; }
+
+/* Colores de Semáforo Retro */
+.status-disponible { color: var(--neon-green); text-shadow: 0 0 5px var(--neon-green); }
+.status-rentado { color: #ffeb3b; text-shadow: 0 0 5px #ffeb3b; }
+.status-reparacion { color: #f44336; text-shadow: 0 0 5px #f44336; }
+
+.retro-card {
+    border: 2px solid var(--neon-cyan);
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px;
+    margin: 10px;
+}

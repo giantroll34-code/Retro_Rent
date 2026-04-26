@@ -1,0 +1,20 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<div class="container d-flex flex-column justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="retro-container border-danger text-center p-5">
+        <h1 class="text-danger mb-4" style="font-family: 'Press Start 2P'; font-size: 3rem; text-shadow: 5px 5px #000;">
+            GAME OVER
+        </h1>
+        <h3 class="text-white mb-4">ACCESO DENEGADO AL SISTEMA</h3>
+        
+        <div class="bg-black p-3 mb-4 border border-secondary">
+            <p class="text-warning mb-1">RAZÓN DEL BLOQUEO:</p>
+            <p class="text-white">{{ user.cliente.motivo_bloqueo }}</p>
+        </div>
+
+        <p class="text-muted small">Póngase en contacto con el soporte técnico para restaurar su partida.</p>
+        
+        <a href="{% url 'gestion:logout' %}" class="btn-retro">SALIR DEL SISTEMA</a>
+    </div>
+</div>
+{% endblock %}

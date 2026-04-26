@@ -1,0 +1,80 @@
+{% extends 'gestion/base.html' %}
+
+{% block content %}
+<div class="retro-container border-magenta" style="max-width: 1000px; margin: auto;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-neon-magenta">TERMINAL DE COBRO v2.0</h2>
+        <span class="badge border-magenta text-magenta p-2">CAJERO: {{ request.user.username|upper }}</span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle">
+            <thead>
+                <tr class="text-info" style="border-bottom: 2px solid #ff00ff;">
+                    <th>CLIENTE</th>
+                    <th>ARTÍCULO</th>
+                    <th>ESTADO ACTUAL</th>
+                    <th class="text-center">ACCIONES</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for renta in rentas %}
+                <tr>
+                    <td class="text-white">@{{ renta.cliente.usuario.username }}</td>
+                    <td class="text-info">{{ renta.articulo.nombre }}</td>
+                    <td>
+                        {% if renta.estado == 'pendiente' %}
+                            <span class="text-warning">⚠️ Esperando Pago</span>
+                        {% else %}
+                            <span class="text-success">🛰️ En Posesión</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-center">
+                        {% if renta.estado == 'pendiente' %}
+                            <form method="POST" action="{% url 'gestion:procesar_pago_tienda' renta.id %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button class="btn-retro border-magenta text-magenta">COBRAR $</button>
+                            </form>
+                        {% else %}
+                            <form method="POST" action="{% url 'gestion:procesar_devolucion' renta.id %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button class="btn-retro border-cyan text-cyan">RECIBIR [ENTRADA]</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted p-4">No hay operaciones activas en este momento.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="mt-3">
+        <a href="{% url 'gestion:dashboard_empleado' %}" class="text-info" style="text-decoration: none;"> < VOLVER AL MENÚ PRINCIPAL</a>
+    </div>
+</div>
+
+<style>
+    .text-neon-magenta {
+        color: #ff00ff;
+        text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff;
+        font-weight: bold;
+    }
+    .border-magenta { border: 2px solid #ff00ff; box-shadow: 0 0 15px #ff00ff; }
+    .text-magenta { color: #ff00ff; }
+    .btn-retro {
+        background: transparent;
+        padding: 5px 15px;
+        font-weight: bold;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+    .btn-retro:hover {
+        transform: scale(1.1);
+        background: rgba(255, 255, 255, 0.1);
+    }
+</style>
+{% endblock %}

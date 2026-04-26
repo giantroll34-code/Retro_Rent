@@ -1,0 +1,28 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<div class="retro-container border-cyan">
+    <h2 class="text-neon-cyan">📦 CONTROL DE INVENTARIO</h2>
+    <table class="table table-dark">
+        <thead>
+            <tr>
+                <th>ARTÍCULO</th>
+                <th>ESTADO</th>
+                <th>ACCIONES</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for art in articulos %}
+            <tr>
+                <td>{{ art.nombre }}</td>
+                <td><span class="badge bg-info">{{ art.estado }}</span></td>
+                <td>
+                    <a href="{% url 'gestion:editar_articulo' art.id %}" class="btn btn-sm btn-warning">Editar</a>
+                    <button class="btn-retro" style="color:red; border-color:red;">Eliminar</button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{% url 'gestion:agregar_articulo' %}" class="btn btn-primary">Nuevo Artículo</a>
+</div>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends 'gestion/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="retro-container text-center">
+                <div class="mb-3">
+                    <i class="bi bi-person-vcard text-neon-pink" style="font-size: 4rem;"></i>
+                </div>
+                <h2 class="text-neon-cyan" style="font-family: 'Press Start 2P', cursive; font-size: 1.2rem;">
+                    {{ cliente.usuario.username|upper }}
+                </h2>
+                <hr class="border-secondary">
+                <p class="text-neon-green mb-1">SCORE ACTUAL:</p>
+                <h3 class="text-white" style="font-family: 'Press Start 2P', cursive;">
+                    {{ puntos }} <small style="font-size: 0.5rem;">PTS</small>
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="retro-container mb-4">
+    <h4 class="text-neon-green mb-4 border-bottom border-green pb-2">MOCHILA (RENTADOS)</h4>
+    
+    {% if pendientes %} {% for renta in pendientes %}
+          <div class="retro-container border-pink mt-4">
+    <h3 class="text-neon-pink"><i class="fas fa-briefcase"></i> MI MOCHILA</h3>
+    
+    {% if pendientes %}
+        <div class="table-responsive">
+            <table class="table table-dark">
+                <thead>
+                    <tr>
+                        <th>ITEM</th>
+                        <th>PRECIO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in pendientes %}
+                    <tr>
+                        <td>{{ r.articulo.nombre }}</td>
+                        <td class="text-green">${{ r.articulo.precio }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-end mt-3">
+            <a href="{% url 'gestion:checkout_renta' %}" class="btn btn-neon-blue btn-lg">
+                <i class="fas fa-cash-register"></i> PROCEDER AL PAGO
+            </a>
+        </div>
+        {% else %}
+        <p class="text-muted">Tu mochila está vacía. ¡Ve al catálogo y elige algo!</p>
+    {% endif %}
+</div>
+        {% endfor %}
+    {% else %}
+        <p class="text-muted small">Tu inventario está vacío. ¡Ve al catálogo!</p>
+    {% endif %}
+</div>
+
+            <div class="retro-container">
+                <h4 class="text-neon-green mb-4 border-bottom border-green pb-2">MOCHILA (RENTADOS)</h4>
+                {% if mochila %}
+                    <div class="row">
+                        {% for renta in mochila %}
+                        <div class="col-sm-6 mb-3">
+                            <div class="p-2 border border-secondary" style="background: #111;">
+                                <p class="mb-0 text-white small">{{ renta.articulo.nombre }}</p>
+                                <span class="text-neon-green" style="font-size: 0.7rem;">STATUS: ACTIVO</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted small">Tu inventario está vacío. ¡Ve al catálogo!</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .border-pink { border-color: var(--neon-pink) !important; }
+    .border-green { border-color: var(--neon-green) !important; }
+    .card-retro { 
+        background: rgba(255, 255, 255, 0.05); 
+        padding: 10px; 
+        margin-bottom: 10px; 
+        border-left: 4px solid var(--neon-cyan);
+    }
+</style>
+{% endblock %}

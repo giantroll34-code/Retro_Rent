@@ -1,0 +1,35 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Control de Inventario (Sistema)</h2>
+    
+    <div class="mb-3">
+        <strong>Ordenar por:</strong>
+        <a href="?orden=nombre" class="btn btn-sm btn-outline-primary">Nombre</a>
+        <a href="?orden=precio_asc" class="btn btn-sm btn-outline-success">Precio (Menor a Mayor)</a>
+        <a href="?orden=precio_desc" class="btn btn-sm btn-outline-success">Precio (Mayor a Menor)</a>
+        <a href="?orden=popularidad" class="btn btn-sm btn-outline-warning">Más Rentados</a>
+    </div>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Artículo</th>
+                <th>Precio</th>
+                <th>Veces Rentado</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for art in articulos %}
+            <tr>
+                <td>{{ art.nombre }}</td>
+                <td>${{ art.precio }}</td>
+                <td>{{ art.veces_rentado }} veces</td>
+                <td>{{ art.estado }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

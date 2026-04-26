@@ -1,0 +1,60 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="text-center mb-5">
+        <h1 class="text-neon-cyan" style="font-family: 'Press Start 2P';">CATÁLOGO DE TESOROS</h1>
+    </div>
+
+    <div class="retro-container mb-4">
+        <form method="GET" action="{% url 'gestion:catalogo' %}" class="row g-3 align-items-center">
+            <div class="col-md-6">
+                <input type="text" name="q" class="form-control bg-black text-white border-info" placeholder="Buscar título o consola..." value="{{ request.GET.q }}">
+            </div>
+            <div class="col-md-4">
+                <select name="tipo" class="form-select bg-black text-white border-info">
+                    <option value="">Todos los tipos</option>
+                    <option value="Consola" {% if request.GET.tipo == 'Consola' %}selected{% endif %}>Consolas</option>
+                    <option value="Juego" {% if request.GET.tipo == 'Juego' %}selected{% endif %}>Videojuegos</option>
+                    <option value="Pelicula" {% if request.GET.tipo == 'Pelicula' %}selected{% endif %}>Películas</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn-retro w-100">BUSCAR</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="row g-4">
+        {% for articulo in articulos %}
+        <div class="col-md-4 col-lg-3">
+            <div class="retro-container h-100 d-flex flex-column">
+                <div class="text-end mb-2">
+                    {% if articulo.estado == 'Disponible' %}
+                        <span class="badge bg-success">DISPONIBLE</span>
+                    {% elif articulo.estado == 'Rentado' %}
+                        <span class="badge bg-warning text-dark">RENTADO</span>
+                    {% elif articulo.estado == 'Reparacion' %}
+                        <span class="badge bg-danger">EN REPARACIÓN</span>
+                    {% endif %}
+                </div>
+                <h5 class="text-white mt-2">{{ articulo.nombre }}</h5>
+                <p class="text-neon-green">${{ articulo.precio }} <span class="small text-white">/ día</span></p>
+                
+                <div class="mt-auto">
+                    {% if articulo.estado == 'Disponible' %}
+                    <form method="POST" action="{% url 'gestion:rentar_articulo' articulo.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-retro w-100">AÑADIR A MOCHILA</button>
+                    </form>
+                    {% else %}
+                    <button class="btn-retro border-secondary text-secondary w-100" disabled>NO DISPONIBLE</button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5"><h3 class="text-muted">SIN RESULTADOS</h3></div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

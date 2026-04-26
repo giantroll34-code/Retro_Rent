@@ -1,0 +1,109 @@
+{% extends 'gestion/base.html' %}
+
+{% block content %}
+<div class="retro-container border-cyan" style="max-width: 900px; margin: auto;">
+    <div class="header-staff mb-4">
+        <h2 class="text-neon-cyan">SISTEMA DE GESTIÓN v3.0</h2>
+        <p class="text-info">OPERADOR ACTUAL: <span class="text-white">@{{ request.user.username }}</span></p>
+    </div>
+
+    <div class="menu-grid-staff">
+        
+        {% if "caja" in request.user.groups.all.0.name or "administrador" in request.user.groups.all.0.name or request.user.is_superuser %}
+        <a href="{% url 'gestion:caja_dashboard' %}" class="staff-card border-magenta">
+            <div class="staff-icon">💰</div>
+            <div class="staff-info">
+                <span class="staff-title">TERMINAL DE COBRO</span>
+                <span class="staff-desc">Pagos, rentas y devoluciones</span>
+            </div>
+        </a>
+        {% endif %}
+
+        {% if "tecnico" in request.user.groups.all.0.name or "administrador" in request.user.groups.all.0.name or request.user.is_superuser %}
+        <a href="{% url 'gestion:inventario' %}" class="staff-card border-cyan">
+            <div class="staff-icon">📦</div>
+            <div class="staff-info">
+                <span class="staff-title">INVENTARIO</span>
+                <span class="staff-desc">Control de stock y hardware</span>
+            </div>
+        </a>
+        {% endif %}
+
+        <a href="{% url 'gestion:recepcion' %}" class="staff-card border-yellow">
+            <div class="staff-icon">📥</div>
+            <div class="staff-info">
+                <span class="staff-title">RECEPCIÓN</span>
+                <span class="staff-desc">Entrada de nuevos artículos</span>
+            </div>
+        </a>
+
+        {% if request.user.is_superuser or "administrador" in request.user.groups.all.0.name %}
+        <a href="{% url 'gestion:configuracion' %}" class="staff-card border-red">
+            <div class="staff-icon">⚙️</div>
+            <div class="staff-info">
+                <span class="staff-title">SISTEMA</span>
+                <span class="staff-desc">Usuarios y parámetros globales</span>
+            </div>
+        </a>
+        {% endif %}
+
+    </div>
+</div>
+
+<style>
+    /* Estilos base del tema Retro que ya usas */
+    .border-cyan { border: 2px solid #00f3ff; box-shadow: 0 0 15px #00f3ff; }
+    .border-magenta { border: 2px solid #ff00ff; box-shadow: 0 0 15px #ff00ff; }
+    .border-yellow { border: 2px solid #ffee00; box-shadow: 0 0 15px #ffee00; }
+    .border-red { border: 2px solid #ff0044; box-shadow: 0 0 15px #ff0044; }
+
+    .menu-grid-staff {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        padding: 10px;
+    }
+
+    .staff-card {
+        background: rgba(0, 0, 0, 0.7);
+        padding: 20px;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        transition: transform 0.2s, background 0.3s;
+        border-radius: 8px;
+    }
+
+    .staff-card:hover {
+        transform: scale(1.03);
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .staff-icon {
+        font-size: 2.5rem;
+        margin-right: 20px;
+    }
+
+    .staff-info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .staff-title {
+        font-weight: bold;
+        color: #fff;
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+    }
+
+    .staff-desc {
+        color: #aaa;
+        font-size: 0.85rem;
+    }
+
+    .text-neon-cyan {
+        color: #00f3ff;
+        text-shadow: 0 0 10px #00f3ff;
+    }
+</style>
+{% endblock %}

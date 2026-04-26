@@ -1,0 +1,55 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<div class="container d-flex justify-content-center">
+    <div class="retro-container w-50">
+        <h2 class="text-neon-pink text-center mb-4">PASARELA DE PAGO</h2>
+        <h4 class="text-white text-center mb-4">Total: $<span id="total-display">{{ total }}</span></h4>
+        
+        <form method="POST" action="{% url 'gestion:procesar_pago_online' %}">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="text-neon-cyan">MÉTODO DE PAGO</label>
+                <select class="form-select bg-dark text-white border-info mb-3" id="metodoPago" name="metodo_pago" required>
+                    <option value="">Seleccione un método...</option>
+                    <option value="tarjeta">Tarjeta de Crédito / Débito</option>
+                    <option value="paypal">PayPal</option>
+                    <option value="mercadopago">Mercado Pago</option>
+                </select>
+            </div>
+            
+            <div id="datos-tarjeta" class="d-none mb-3">
+                <input type="text" class="form-control bg-dark text-white border-info mb-2" placeholder="Número de Tarjeta (16 dígitos)">
+                <div class="d-flex gap-2">
+                    <input type="text" class="form-control bg-dark text-white border-info" placeholder="MM/YY">
+                    <input type="text" class="form-control bg-dark text-white border-info" placeholder="CVV">
+                </div>
+            </div>
+            <div id="datos-paypal" class="d-none mb-3">
+                <input type="email" class="form-control bg-dark text-white border-info" placeholder="Correo asociado a PayPal">
+            </div>
+            <div id="datos-mercadopago" class="d-none mb-3">
+                <input type="text" class="form-control bg-dark text-white border-info" placeholder="Alias o CVU de Mercado Pago">
+            </div>
+
+            <div class="form-check mb-4">
+                <input type="checkbox" name="usar_puntos" value="true" class="form-check-input" id="checkPuntos" {% if cliente.puntos < 500 %}disabled{% endif %}>
+                <label class="form-check-label text-neon-green" for="checkPuntos">Usar 500 Pts (Descuento aplicado al confirmar)</label>
+            </div>
+            
+            <button type="submit" class="btn-retro w-100 border-pink text-pink">AUTORIZAR PAGO ONLINE</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById('metodoPago').addEventListener('change', function() {
+        document.getElementById('datos-tarjeta').classList.add('d-none');
+        document.getElementById('datos-paypal').classList.add('d-none');
+        document.getElementById('datos-mercadopago').classList.add('d-none');
+        
+        if(this.value === 'tarjeta') document.getElementById('datos-tarjeta').classList.remove('d-none');
+        if(this.value === 'paypal') document.getElementById('datos-paypal').classList.remove('d-none');
+        if(this.value === 'mercadopago') document.getElementById('datos-mercadopago').classList.remove('d-none');
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<div class="retro-container border-cyan" style="max-width: 600px; margin: auto;">
+    
+    {% if paso == '1' %}
+    <h2 class="text-neon-cyan"><i class="fas fa-calendar"></i> PERIODO DE RENTA</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="paso" value="2">
+        <label>Fecha de Inicio (Mínimo mañana):</label>
+        <input type="date" name="f_inicio" class="form-control bg-black text-green mb-3" required>
+        <label>Fecha de Devolución (Máximo 20 días):</label>
+        <input type="date" name="f_fin" class="form-control bg-black text-green mb-3" required>
+        <button class="btn btn-neon-blue w-100">SIGUIENTE: MÉTODOS DE PAGO</button>
+    </form>
+
+    {% elif paso == '2' %}
+    <h2 class="text-neon-pink">MÉTODO DE PAGO</h2>
+    <p>Total a pagar: <span class="text-green">${{ total }}</span></p>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="paso" value="3">
+        <div class="d-grid gap-2">
+            <button name="metodo" value="mercadopago" class="btn btn-outline-info">MERCADO PAGO</button>
+            <button name="metodo" value="paypal" class="btn btn-outline-warning">PAYPAL</button>
+            <button name="metodo" value="tarjeta" class="btn btn-outline-primary">TARJETA DE CRÉDITO</button>
+            <button name="metodo" value="tienda" class="btn btn-outline-success">PAGAR EN TIENDA</button>
+        </div>
+    </form>
+
+    {% elif paso == '3' %}
+        
+        {% if metodo == 'mercadopago' %}
+            <h3 class="text-info">MERCADO PAGO</h3>
+            <div class="p-3 border border-info mb-3">
+                <input type="text" class="form-control mb-2" placeholder="Usuario o E-mail">
+                <input type="password" class="form-control" placeholder="PIN de seguridad">
+            </div>
+        {% elif metodo == 'paypal' %}
+            <h3 class="text-warning">PAYPAL CHECKOUT</h3>
+            <div class="p-3 border border-warning mb-3">
+                <input type="email" class="form-control mb-2" placeholder="paypal-user@mail.com">
+                <button type="button" class="btn btn-sm btn-warning">Login with PayPal</button>
+            </div>
+        {% elif metodo == 'tarjeta' %}
+            <h3 class="text-primary">TARJETA DE CRÉDITO</h3>
+            <div class="p-3 border border-primary mb-3">
+                <input type="text" class="form-control mb-2" placeholder="Número de Tarjeta">
+                <div class="row">
+                    <div class="col-6"><input type="text" class="form-control" placeholder="MM/AA"></div>
+                    <div class="col-6"><input type="text" class="form-control" placeholder="CVV"></div>
+                </div>
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="paso" value="final">
+            <button class="btn btn-success w-100">CONFIRMAR Y PAGAR ${{ total }}</button>
+            <a href="{% url 'gestion:perfil_cliente' %}" class="btn btn-link text-white mt-2">Cancelar</a>
+        </form>
+    {% endif %}
+
+</div>
+{% endblock %}

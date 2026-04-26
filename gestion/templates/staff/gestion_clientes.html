@@ -1,0 +1,50 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="retro-container border-pink">
+        <h2 class="text-neon-pink mb-4">DIRECTORIO DE USUARIOS</h2>
+        <div class="table-responsive">
+            <table class="table table-dark align-middle">
+                <thead>
+                    <tr class="text-info">
+                        <th>PLAYER</th>
+                        <th>SCORE (PTS)</th>
+                        <th>ESTADO</th>
+                        <th>ACCIONES</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in clientes %}
+                    <tr>
+                        <td>{{ c.usuario.username }}</td>
+                        <td>
+                            <form method="POST" action="{% url 'gestion:actualizar_puntos' c.id %}" class="d-flex gap-1">
+                                {% csrf_token %}
+                                <input type="number" name="puntos" value="{{ c.puntos }}" class="form-control form-control-sm bg-black text-white w-50">
+                                <button class="btn btn-sm btn-outline-info">SET</button>
+                            </form>
+                        </td>
+                        <td>
+                            {% if c.bloqueado %}
+                                <span class="badge bg-danger">BLOQUEADO</span>
+                            {% else %}
+                                <span class="badge bg-success">ACTIVO</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <form method="POST" action="{% url 'gestion:admin_bloquear_cliente' c.id %}">
+                                {% csrf_token %}
+                                <input type="text" name="motivo" placeholder="Motivo..." class="form-control form-control-sm mb-1 bg-black text-white">
+                                <button class="btn-retro btn-sm w-100 {% if c.bloqueado %}border-success text-success{% else %}border-danger text-danger{% endif %}">
+                                    {% if c.bloqueado %}DESBLOQUEAR{% else %}BLOQUEAR{% endif %}
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

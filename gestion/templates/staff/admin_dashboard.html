@@ -1,0 +1,33 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<div class="container retro-container border-pink">
+    <h1 class="text-neon-pink">PANEL DE ADMINISTRACIÓN CENTRAL</h1>
+    
+    <div class="row mt-4">
+        <div class="col-md-6 text-center">
+            <h3 class="text-neon-green">INGRESOS SEMANALES</h3>
+            <h2 class="text-white">${{ ingresos }}</h2>
+            <p class="text-muted">{{ total_rentas }} transacciones</p>
+        </div>
+        <div class="col-md-6">
+            <h3 class="text-neon-cyan">GESTIÓN DE CLIENTES</h3>
+            <ul class="list-group list-group-flush bg-transparent">
+                {% for cliente in clientes %}
+                <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between">
+                    {{ cliente.usuario.username }} ({{ cliente.puntos }} Pts)
+                    <form action="{% url 'gestion:admin_bloquear_cliente' cliente.id %}" method="POST">
+                        {% csrf_token %}
+                        {% if cliente.bloqueado %}
+                            <button class="btn btn-sm btn-success">DESBLOQUEAR</button>
+                        {% else %}
+                            <input type="hidden" name="motivo" value="Daño de equipo retro">
+                            <button class="btn btn-sm btn-danger border-danger">BLOQUEAR</button>
+                        {% endif %}
+                    </form>
+                </li>
+                {% endendfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

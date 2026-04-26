@@ -1,0 +1,31 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="retro-container border-cyan">
+        <h2 class="text-neon-cyan text-center" style="font-family: 'Press Start 2P'; font-size: 1.2rem;">
+            STAFF COMMS TERMINAL
+        </h2>
+        
+        <div id="chat-box" class="mb-4 p-3" style="height: 400px; overflow-y: scroll; background: rgba(0,0,0,0.5); border: 1px solid var(--neon-cyan);">
+            {% for mensaje in mensajes %}
+            <div class="mb-3 border-bottom border-secondary pb-2">
+                <span class="text-neon-green">[{{ mensaje.remitente.usuario.username|upper }}]</span>
+                <span class="text-muted small">({{ mensaje.fecha|date:"H:i" }}):</span>
+                <p class="text-white mb-0">{{ mensaje.texto }}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <form method="POST" class="d-flex gap-2">
+            {% csrf_token %}
+            <input type="text" name="mensaje" class="form-control bg-black text-white border-info" placeholder="Escriba reporte..." required>
+            <button type="submit" class="btn-retro">TRANSMITIR</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    var chatBox = document.getElementById("chat-box");
+    chatBox.scrollTop = chatBox.scrollHeight;
+</script>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'gestion/base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-neon-pink text-center mb-5">CENTRAL DE INTELIGENCIA (ADMIN)</h1>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="retro-container h-100">
+                <h3 class="text-neon-green">RECAUDACIÓN SEMANAL</h3>
+                <hr class="border-secondary">
+                <div class="text-center py-4">
+                    <h2 class="text-white" style="font-size: 3rem;">${{ ingresos }}</h2>
+                    <p class="text-muted">TOTAL DE {{ total_rentas }} TRANSACCIONES</p>
+                </div>
+                <table class="table table-dark table-sm small">
+                    <thead><tr><th>ARTÍCULO</th><th>FECHA</th><th>MONTO</th></tr></thead>
+                    <tbody>
+                        {% for venta in ventas_semana %}
+                        <tr><td>{{ venta.articulo.nombre }}</td><td>{{ venta.fecha_salida }}</td><td>${{ venta.articulo.precio }}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="retro-container h-100">
+                <h3 class="text-neon-cyan">ESTADO DE INVENTARIO</h3>
+                <hr class="border-secondary">
+                <ul class="list-group list-group-flush bg-transparent">
+                    {% for art in todos_articulos %}
+                    <li class="list-group-item bg-transparent text-white border-secondary d-flex justify-content-between align-items-center">
+                        {{ art.nombre }}
+                        {% if art.estado == 'Disponible' %}
+                            <span class="text-success">● OK</span>
+                        {% elif art.estado == 'Rentado' %}
+                            <span class="text-warning">● RENTADO</span>
+                        {% else %}
+                            <span class="text-danger">● CRÍTICO</span>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

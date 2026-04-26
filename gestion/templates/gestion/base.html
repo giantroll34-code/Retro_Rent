@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Nostalgia v3.0</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neon-green: #39ff14;
+            --neon-pink: #ff00ff;
+            --neon-cyan: #00ffff;
+            --bg-dark: #0a0a0a;
+            --terminal-gray: #1a1a1a;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #eee;
+            font-family: 'Share Tech Mono', monospace;
+          
+            background-image: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                              linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            background-size: 100% 4px, 4px 100%;
+        }
+
+        .retro-container {
+            background: rgba(0, 0, 0, 0.85);
+            border: 3px double var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        
+        .btn-retro {
+            background: transparent;
+            border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.7rem;
+            padding: 10px 15px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .btn-retro:hover {
+            background: var(--neon-cyan);
+            color: black;
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        .btn-retro.border-pink { border-color: var(--neon-pink); color: var(--neon-pink); }
+        .btn-retro.border-pink:hover { background: var(--neon-pink); color: black; box-shadow: 0 0 20px var(--neon-pink); }
+
+        
+        .navbar {
+            background-color: black !important;
+            border-bottom: 2px solid var(--neon-cyan);
+            padding: 1rem 0;
+        }
+        .navbar-brand {
+            font-family: 'Press Start 2P', cursive;
+            color: var(--neon-cyan) !important;
+            font-size: 1rem;
+        }
+        .nav-link {
+            color: white !important;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-left: 15px;
+        }
+        .nav-link:hover { color: var(--neon-pink) !important; }
+
+        .alert-retro {
+            background: black;
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            border-radius: 0;
+            font-family: 'Share Tech Mono', monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'gestion:inicio' %}">RETRO NOSTALGIA</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    {% if user.is_authenticated %}
+                        
+                        {% if user.cliente %}
+                            <li class="nav-item"><a class="nav-link" href="{% url 'gestion:catalogo' %}">Catálogo</a></li>
+                            <li class="nav-item"><a class="nav-link text-info" href="{% url 'gestion:perfil_cliente' %}">Mi Mochila</a></li>
+                            <li class="nav-item"><span class="nav-link text-warning">Puntos: {{ user.cliente.puntos }}</span></li>
+                        {% endif %}
+
+                        {% if user.empleado %}
+                            <li class="nav-item"><a class="nav-link text-neon-pink" href="{% url 'gestion:chat_staff' %}">Chat Staff</a></li>
+                            
+                          {% if user.empleado %}
+
+    
+    {% if user.empleado.rol == 'Caja' or user.empleado.rol == 'Admin' %}
+        <li class="nav-item">
+            <a class="nav-link text-success" href="{% url 'gestion:caja_dashboard' %}"></a>
+        </li>
+    {% endif %}
+    
+    {% if user.empleado.rol == 'Tecnico' or user.empleado.rol == 'Admin' %}
+        <li class="nav-item">
+            <a class="nav-link text-warning" href="{% url 'gestion:dashboard_tecnico' %}"></a>
+        </li>
+    {% endif %}
+{% endif %}
+                            
+                            {% if user.empleado.rol == 'Admin' %}
+                                <li class="nav-item"><a class="nav-link text-danger" href="{% url 'gestion:panel_admin' %}"></a></li>
+                            {% endif %}
+                        {% endif %}
+
+                        <li class="nav-item ms-lg-3">
+                            <a href="{% url 'gestion:logout' %}" class="btn-retro border-pink">LOGOUT</a>
+                        </li>
+
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'gestion:login_cliente' %}">Login Cliente</a></li>
+                        <li class="nav-item ms-lg-3"><a href="{% url 'gestion:login_empleado' %}" class="btn-retro">Staff Access</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-retro mb-4 border-{% if message.tags == 'error' %}danger text-danger{% else %}success{% endif %} shadow-sm">
+                    >>> SYSTEM_MESSAGE: {{ message|upper }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
